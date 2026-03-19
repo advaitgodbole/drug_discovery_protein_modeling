@@ -1,0 +1,11 @@
+command:
+  - "python"
+  - "app.py"
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: "e9b34f7a2e4b0561"
+  - name: DATABRICKS_CATALOG
+    value: "advaitgodbole"
+  - name: DATABRICKS_SCHEMA
+    value: "drug_discovery"

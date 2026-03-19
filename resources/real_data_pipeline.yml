@@ -1,0 +1,46 @@
+resources:
+  jobs:
+    real_data_pipeline:
+      name: "[${bundle.target}] Drug Discovery - Real Data Pipeline"
+      tasks:
+        - task_key: "download_real_data"
+          notebook_task:
+            notebook_path: ../src/notebooks/00_download_real_data.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              overwrite: "false"
+          environment_key: default
+
+        - task_key: "protein_analysis"
+          depends_on:
+            - task_key: "download_real_data"
+          notebook_task:
+            notebook_path: ../src/notebooks/02_protein_analysis.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+          environment_key: default
+
+        - task_key: "llm_drug_discovery"
+          depends_on:
+            - task_key: "protein_analysis"
+          notebook_task:
+            notebook_path: ../src/notebooks/03_llm_drug_discovery.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies:
+              - requests
+              - chembl_webresource_client
+              - openai
+
+      permissions:
+        - level: CAN_VIEW
+          group_name: "users"

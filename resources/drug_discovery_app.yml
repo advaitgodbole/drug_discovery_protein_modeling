@@ -1,0 +1,6 @@
+resources:
+  apps:
+    drug_discovery_app:
+      name: drug-discovery-${bundle.target}
+      description: "Interactive drug discovery and protein modeling demo powered by LLM analysis"
+      source_code_path: ../src/app

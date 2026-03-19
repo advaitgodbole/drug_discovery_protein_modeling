@@ -1,0 +1,21 @@
+bundle:
+  name: drug-discovery-protein-modeling
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: "advaitgodbole"
+  schema:
+    default: "drug_discovery"
+  warehouse_id:
+    lookup:
+      warehouse: "Serverless Starter Warehouse"
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      profile: DEFAULT
